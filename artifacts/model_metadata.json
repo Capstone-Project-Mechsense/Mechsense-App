@@ -1,0 +1,60 @@
+{
+  "cwru_features": [
+    "env_shaft",
+    "env_bpfo",
+    "env_bpfi",
+    "env_bsf2"
+  ],
+  "cwru_classes": [
+    "Ball Fault",
+    "Inner Race",
+    "Normal",
+    "Outer Race"
+  ],
+  "cwru_window": 8192,
+  "cwru_fs": 48000,
+  "cwru_feature_type": "envelope",
+  "cwru_rpm": 1772,
+  "ims_features": [
+    "rms",
+    "kurtosis",
+    "rms_roll",
+    "kurt_roll",
+    "rms_cummax",
+    "rms_delta"
+  ],
+  "best_classifier": "RandomForest",
+  "best_regressor": "snap_RF",
+  "max_rul_cap": 100.0,
+  "metrics": {
+    "cwru": {
+      "model": "RandomForest",
+      "features": [
+        "env_shaft",
+        "env_bpfo",
+        "env_bpfi",
+        "env_bsf2"
+      ],
+      "feature_type": "envelope",
+      "window": 8192,
+      "fs": 48000,
+      "rpm": 1772,
+      "accuracy_unseen_fault_size": 0.572,
+      "f1_macro_unseen_fault_size": 0.562,
+      "weakest_class": "Outer Race",
+      "weakest_class_recall": 0.379,
+      "time_domain_f1_macro_unseen_fault_size": 0.4538969541086078,
+      "accuracy_random_split_time_domain": 0.8456521739130434
+    },
+    "rul": {
+      "model": "snap_RF",
+      "final_40h_mae": 24.064190204363854,
+      "post_alarm_mae": 28.725280128517348,
+      "final_40h_bias": 19.574877719034326,
+      "best_baseline": "ConstMedian",
+      "best_baseline_final_40h_mae": 13.91,
+      "beats_baseline": false,
+      "validation": "leave-one-bearing-out over the 4 failed IMS bearings"
+    }
+  }
+}
